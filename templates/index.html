@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Intelligent Vector-Borne Disease Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="noise"></div>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+<div class="ambient ambient-3"></div>
+
+<div id="particles"></div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <a href="#" class="brand">
+
+        <div class="brand-mark">
+            <span>+</span>
+        </div>
+
+        <div>
+            <strong>IVDP</strong>
+            <small>Intelligent Disease Platform</small>
+        </div>
+
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="#platform">Platform</a>
+        <a href="#intelligence">Intelligence</a>
+        <a href="#diseases">Diseases</a>
+        <a href="#technology">Technology</a>
+
+    </div>
+
+
+    <a href="#dashboard" class="nav-button">
+        Explore Platform
+        <span>↗</span>
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="status-pill">
+
+            <span class="pulse"></span>
+
+            AI-POWERED PUBLIC HEALTH INTELLIGENCE
+
+        </div>
+
+
+        <h1>
+
+            Predict outbreaks.<br>
+
+            <span>Protect communities.</span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            An intelligent platform combining
+            <b>Computer Vision, Machine Learning, Forecasting and GIS</b>
+            to transform vector-borne disease surveillance into
+            proactive public health intelligence.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a href="#dashboard" class="primary-btn">
+
+                Launch Intelligence
+
+                <span>→</span>
+
+            </a>
+
+            <a href="#platform" class="secondary-btn">
+
+                Discover the Platform
+
+            </a>
+
+        </div>
+
+
+        <div class="hero-trust">
+
+            <div class="trust-item">
+
+                <strong>AI</strong>
+                <span>Driven</span>
+
+            </div>
+
+            <div class="trust-line"></div>
+
+            <div class="trust-item">
+
+                <strong>GIS</strong>
+                <span>Enabled</span>
+
+            </div>
+
+            <div class="trust-line"></div>
+
+            <div class="trust-item">
+
+                <strong>24/7</strong>
+                <span>Surveillance</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- AI VISUAL -->
+    <div class="hero-visual">
+
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+
+
+        <div class="ai-core">
+
+            <div class="core-ring"></div>
+
+            <div class="core-icon">
+
+                <span>✦</span>
+
+            </div>
+
+            <div class="core-text">
+
+                <small>INTELLIGENCE</small>
+                <strong>AI ENGINE</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- FLOATING NODES -->
+
+        <div class="floating-card card-mosquito">
+
+            <div class="mini-icon">🦟</div>
+
+            <div>
+                <small>VECTOR DETECTED</small>
+                <strong>Aedes</strong>
+            </div>
+
+            <span class="live-dot"></span>
+
+        </div>
+
+
+        <div class="floating-card card-risk">
+
+            <div class="risk-number">72</div>
+
+            <div>
+                <small>DISEASE RISK</small>
+                <strong>Moderate–High</strong>
+            </div>
+
+        </div>
+
+
+        <div class="floating-card card-map">
+
+            <div class="mini-map">
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+            <div>
+                <small>HOTSPOT</small>
+                <strong>Hyderabad</strong>
+            </div>
+
+        </div>
+
+
+        <div class="connection connection-one"></div>
+        <div class="connection connection-two"></div>
+        <div class="connection connection-three"></div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+<section class="stats-section">
+
+    <div class="stat">
+
+        <span class="stat-value counter" data-target="3">0</span>
+
+        <span class="stat-label">
+            Major Mosquito<br>Genera
+        </span>
+
+    </div>
+
+
+    <div class="stat">
+
+        <span class="stat-value">AI</span>
+
+        <span class="stat-label">
+            Powered Risk<br>Intelligence
+        </span>
+
+    </div>
+
+
+    <div class="stat">
+
+        <span class="stat-value counter" data-target="5">0</span>
+
+        <span class="stat-label">
+            Intelligence<br>Modules
+        </span>
+
+    </div>
+
+
+    <div class="stat">
+
+        <span class="stat-value">GIS</span>
+
+        <span class="stat-label">
+            Spatial Risk<br>Visualization
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- PLATFORM -->
+<section class="section" id="platform">
+
+    <div class="section-heading reveal">
+
+        <div class="section-tag">
+            01 / PLATFORM
+        </div>
+
+        <h2>
+            From scattered data<br>
+            to <span>actionable intelligence.</span>
+        </h2>
+
+        <p>
+            IVDP brings multiple sources of public-health information
+            together and transforms them into a unified intelligence layer.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature-card reveal">
+
+            <div class="feature-number">01</div>
+
+            <div class="feature-icon">🦟</div>
+
+            <h3>Vector Intelligence</h3>
+
+            <p>
+                Computer Vision analyzes mosquito images
+                to identify medically relevant vector species.
+            </p>
+
+            <div class="feature-line"></div>
+
+            <span class="feature-tech">COMPUTER VISION</span>
+
+        </div>
+
+
+        <div class="feature-card reveal">
+
+            <div class="feature-number">02</div>
+
+            <div class="feature-icon">◉</div>
+
+            <h3>Disease Risk</h3>
+
+            <p>
+                Machine Learning combines environmental
+                and historical information to estimate disease risk.
+            </p>
+
+            <div class="feature-line"></div>
+
+            <span class="feature-tech">MACHINE LEARNING</span>
+
+        </div>
+
+
+        <div class="feature-card reveal">
+
+            <div class="feature-number">03</div>
+
+            <div class="feature-icon">⌁</div>
+
+            <h3>Outbreak Forecast</h3>
+
+            <p>
+                Time-series analysis identifies temporal patterns
+                and estimates future disease activity.
+            </p>
+
+            <div class="feature-line"></div>
+
+            <span class="feature-tech">FORECASTING</span>
+
+        </div>
+
+
+        <div class="feature-card reveal">
+
+            <div class="feature-number">04</div>
+
+            <div class="feature-icon">⌖</div>
+
+            <h3>Spatial Intelligence</h3>
+
+            <p>
+                GIS transforms disease data into interactive
+                geographical hotspot visualizations.
+            </p>
+
+            <div class="feature-line"></div>
+
+            <span class="feature-tech">GIS ANALYTICS</span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- INTELLIGENCE PIPELINE -->
+<section class="pipeline-section" id="intelligence">
+
+    <div class="pipeline-heading reveal">
+
+        <div class="section-tag">
+            02 / INTELLIGENCE PIPELINE
+        </div>
+
+        <h2>
+            One platform.<br>
+            <span>Multiple intelligence layers.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="pipeline">
+
+
+        <div class="pipeline-node reveal">
+
+            <div class="node-icon">01</div>
+
+            <h3>Data Sources</h3>
+
+            <p>
+                Mosquito images<br>
+                Weather data<br>
+                Disease records<br>
+                GIS information
+            </p>
+
+        </div>
+
+
+        <div class="pipeline-arrow">→</div>
+
+
+        <div class="pipeline-node reveal">
+
+            <div class="node-icon">02</div>
+
+            <h3>Preprocessing</h3>
+
+            <p>
+                Cleaning<br>
+                Integration<br>
+                Feature preparation<br>
+                Image processing
+            </p>
+
+        </div>
+
+
+        <div class="pipeline-arrow">→</div>
+
+
+        <div class="pipeline-node ai-node reveal">
+
+            <div class="node-icon">✦</div>
+
+            <h3>AI Engine</h3>
+
+            <p>
+                Computer Vision<br>
+                XGBoost<br>
+                Time-Series Models<br>
+                Generative AI
+            </p>
+
+        </div>
+
+
+        <div class="pipeline-arrow">→</div>
+
+
+        <div class="pipeline-node reveal">
+
+            <div class="node-icon">04</div>
+
+            <h3>Intelligence</h3>
+
+            <p>
+                Risk scores<br>
+                Forecasts<br>
+                Hotspots<br>
+                Recommendations
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DISEASES -->
+<section class="section diseases-section" id="diseases">
+
+    <div class="section-heading reveal">
+
+        <div class="section-tag">
+            03 / VECTOR-BORNE DISEASES
+        </div>
+
+        <h2>
+            Understanding the<br>
+            <span>vectors behind outbreaks.</span>
+        </h2>
+
+        <p>
+            The platform focuses on medically significant mosquito
+            vectors and the diseases associated with them.
+        </p>
+
+    </div>
+
+
+    <div class="disease-grid">
+
+
+        <div class="disease-card reveal">
+
+            <div class="disease-top">
+
+                <span class="disease-type">AE. AEGYPTI</span>
+
+                <span class="disease-status">VECTOR</span>
+
+            </div>
+
+            <div class="mosquito-symbol">🦟</div>
+
+            <h3>Aedes</h3>
+
+            <p>
+                Primarily associated with daytime transmission
+                of several viral diseases.
+            </p>
+
+            <div class="disease-tags">
+
+                <span>Dengue</span>
+                <span>Chikungunya</span>
+                <span>Zika</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="disease-card reveal">
+
+            <div class="disease-top">
+
+                <span class="disease-type">ANOPHELES</span>
+
+                <span class="disease-status">VECTOR</span>
+
+            </div>
+
+            <div class="mosquito-symbol">🦟</div>
+
+            <h3>Anopheles</h3>
+
+            <p>
+                The principal mosquito genus associated with
+                transmission of malaria parasites.
+            </p>
+
+            <div class="disease-tags">
+
+                <span>Malaria</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="disease-card reveal">
+
+            <div class="disease-top">
+
+                <span class="disease-type">CX. QUINQUEFASCIATUS</span>
+
+                <span class="disease-status">VECTOR</span>
+
+            </div>
+
+            <div class="mosquito-symbol">🦟</div>
+
+            <h3>Culex</h3>
+
+            <p>
+                Important vectors for several mosquito-borne
+                viral and parasitic diseases.
+            </p>
+
+            <div class="disease-tags">
+
+                <span>Japanese Encephalitis</span>
+                <span>West Nile</span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGY -->
+<section class="technology-section" id="technology">
+
+    <div class="tech-content reveal">
+
+        <div class="section-tag">
+            04 / TECHNOLOGY STACK
+        </div>
+
+        <h2>
+            Built as an<br>
+            <span>intelligence system.</span>
+        </h2>
+
+        <p>
+            Multiple technologies work together to transform
+            raw surveillance data into meaningful public-health insights.
+        </p>
+
+    </div>
+
+
+    <div class="tech-orbit reveal">
+
+        <div class="tech-center">
+
+            <span>✦</span>
+            <strong>IVDP</strong>
+
+        </div>
+
+
+        <div class="tech-item tech-1">
+            <b>CV</b>
+            <span>Computer Vision</span>
+        </div>
+
+        <div class="tech-item tech-2">
+            <b>ML</b>
+            <span>XGBoost</span>
+        </div>
+
+        <div class="tech-item tech-3">
+            <b>TS</b>
+            <span>Forecasting</span>
+        </div>
+
+        <div class="tech-item tech-4">
+            <b>GIS</b>
+            <span>Spatial Analysis</span>
+        </div>
+
+        <div class="tech-item tech-5">
+            <b>AI</b>
+            <span>Generative AI</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD CTA -->
+<section class="dashboard-section" id="dashboard">
+
+    <div class="dashboard-glow"></div>
+
+    <div class="dashboard-content reveal">
+
+        <div class="section-tag">
+            INTELLIGENCE CENTER
+        </div>
+
+        <h2>
+            See the outbreak<br>
+            <span>before it spreads.</span>
+        </h2>
+
+        <p>
+            Monitor disease risk, vector activity, environmental
+            conditions, forecasts and geographical hotspots from
+            one intelligent interface.
+        </p>
+
+        <a href="#" class="primary-btn">
+            Open Intelligence Dashboard
+            <span>→</span>
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-preview reveal">
+
+        <div class="preview-header">
+
+            <div class="preview-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <small>IVDP / INTELLIGENCE CENTER</small>
+
+        </div>
+
+
+        <div class="preview-body">
+
+            <div class="preview-stat">
+
+                <small>DISEASE RISK</small>
+                <strong>72<span>/100</span></strong>
+
+                <div class="tiny-bar">
+                    <i></i>
+                </div>
+
+            </div>
+
+
+            <div class="preview-map">
+
+                <div class="map-radar"></div>
+
+                <span class="map-point p1"></span>
+                <span class="map-point p2"></span>
+                <span class="map-point p3"></span>
+
+                <small>GIS HOTSPOT INTELLIGENCE</small>
+
+            </div>
+
+
+            <div class="preview-chart">
+
+                <small>OUTBREAK FORECAST</small>
+
+                <svg viewBox="0 0 400 130">
+
+                    <polyline
+                        points="0,110 40,102 80,108 120,85 160,92 200,67 240,75 280,48 320,58 360,28 400,15"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                    />
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-brand">
+
+        <div class="brand-mark">
+            <span>+</span>
+        </div>
+
+        <div>
+            <strong>Intelligent Vector-Borne Disease Platform</strong>
+            <small>AI-powered disease surveillance & intelligence</small>
+        </div>
+
+    </div>
+
+
+    <div class="footer-right">
+
+        <span>2026</span>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    /* PARTICLES */
+
+    const particleContainer = document.getElementById("particles");
+
+    for (let i = 0; i < 55; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.top = Math.random() * 100 + "%";
+        particle.style.animationDelay = Math.random() * 8 + "s";
+        particle.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+        particleContainer.appendChild(particle);
+
+    }
+
+
+    /* MOUSE EFFECT */
+
+    document.addEventListener("mousemove", (event) => {
+
+        const x = (event.clientX / window.innerWidth - 0.5) * 2;
+        const y = (event.clientY / window.innerHeight - 0.5) * 2;
+
+        document.querySelectorAll(".ambient").forEach((el, index) => {
+
+            const strength = (index + 1) * 8;
+
+            el.style.transform =
+                `translate(${x * strength}px, ${y * strength}px)`;
+
+        });
+
+    });
+
+
+    /* SCROLL REVEAL */
+
+    const observer = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.12
+        }
+
+    );
+
+
+    document.querySelectorAll(".reveal").forEach(el => {
+
+        observer.observe(el);
+
+    });
+
+
+    /* COUNTERS */
+
+    const counters = document.querySelectorAll(".counter");
+
+    const counterObserver = new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting) return;
+
+                const counter = entry.target;
+                const target = Number(counter.dataset.target);
+
+                let current = 0;
+
+                const update = () => {
+
+                    current += 0.08 * target;
+
+                    if (current < target) {
+
+                        counter.textContent = Math.ceil(current);
+                        requestAnimationFrame(update);
+
+                    } else {
+
+                        counter.textContent = target;
+
+                    }
+
+                };
+
+                update();
+
+                counterObserver.unobserve(counter);
+
+            });
+
+        },
+
+        {
+            threshold: 0.8
+        }
+
+    );
+
+
+    counters.forEach(counter => {
+
+        counterObserver.observe(counter);
+
+    });
+
+
+    /* SMOOTH NAVIGATION */
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+        anchor.addEventListener("click", function(e) {
+
+            const target = document.querySelector(this.getAttribute("href"));
+
+            if (!target) return;
+
+            e.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

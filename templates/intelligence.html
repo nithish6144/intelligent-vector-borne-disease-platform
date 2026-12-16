@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IVDP | AI Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+
+        /* ================================
+           PAGE
+        ================================= */
+
+        .intelligence-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 42px 48px 70px;
+        }
+
+
+        /* ================================
+           PAGE HEADER
+        ================================= */
+
+        .intelligence-header {
+            margin-bottom: 30px;
+        }
+
+        .intelligence-header h1 {
+            font-size: 36px;
+            letter-spacing: -1.5px;
+            margin: 8px 0;
+            color: #092f3b;
+        }
+
+        .intelligence-header h1 span {
+            color: #087f8c;
+        }
+
+        .intelligence-header p {
+            color: #718096;
+            font-size: 13px;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #078b91;
+        }
+
+
+        /* ================================
+           CHAT CARD
+        ================================= */
+
+        .chat-card {
+            background: white;
+            border: 1px solid #e3ecef;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(20, 50, 60, 0.07);
+        }
+
+
+        /* ================================
+           CHAT HEADER
+        ================================= */
+
+        .chat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 20px 24px;
+
+            border-bottom: 1px solid #e5eeee;
+
+            background: #ffffff;
+        }
+
+        .ai-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ai-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                135deg,
+                #087f8c,
+                #16a085
+            );
+
+            color: white;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .ai-title strong {
+            display: block;
+            color: #123b48;
+            font-size: 13px;
+        }
+
+        .ai-title span {
+            display: block;
+            margin-top: 3px;
+
+            color: #81939c;
+            font-size: 10px;
+        }
+
+
+        /* ================================
+           AI STATUS
+        ================================= */
+
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            font-size: 9px;
+            font-weight: 800;
+            color: #078b91;
+        }
+
+        .ai-status-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #19a974;
+        }
+
+
+        /* ================================
+           MESSAGES
+        ================================= */
+
+        .chat-messages {
+            height: 440px;
+
+            padding: 24px;
+
+            overflow-y: auto;
+
+            background: #f8fbfc;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 18px;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 72%;
+
+            padding: 13px 16px;
+
+            border-radius: 13px;
+
+            font-size: 12px;
+            line-height: 1.7;
+
+            white-space: pre-wrap;
+        }
+
+        .message.bot .message-bubble {
+            background: white;
+
+            border: 1px solid #dfeaec;
+
+            color: #48666c;
+
+            border-top-left-radius: 4px;
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(
+                135deg,
+                #087f8c,
+                #16a085
+            );
+
+            color: white;
+
+            border-top-right-radius: 4px;
+        }
+
+
+        /* ================================
+           TYPING
+        ================================= */
+
+        .typing {
+            color: #81939c;
+            font-size: 11px;
+            font-style: italic;
+        }
+
+
+        /* ================================
+           INPUT
+        ================================= */
+
+        .chat-input-area {
+            padding: 18px 20px;
+
+            background: white;
+
+            border-top: 1px solid #e5eeee;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        #userInput {
+            flex: 1;
+
+            border: 1px solid #dce7e9;
+            border-radius: 10px;
+
+            padding: 13px 15px;
+
+            font-family: inherit;
+            font-size: 12px;
+
+            outline: none;
+
+            background: #f9fbfb;
+        }
+
+        #userInput:focus {
+            border-color: #087f8c;
+            background: white;
+        }
+
+        .send-btn {
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 0 24px;
+
+            background: linear-gradient(
+                135deg,
+                #087f8c,
+                #16a085
+            );
+
+            color: white;
+
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 7px 18px rgba(8,127,140,.2);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+
+        /* ================================
+           SUGGESTIONS
+        ================================= */
+
+        .suggestions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+
+            margin-top: 12px;
+        }
+
+        .suggestion {
+            border: 1px solid #dce7e9;
+
+            background: #f7fbfb;
+
+            color: #48666c;
+
+            border-radius: 20px;
+
+            padding: 7px 11px;
+
+            font-family: inherit;
+            font-size: 10px;
+
+            cursor: pointer;
+        }
+
+        .suggestion:hover {
+            border-color: #087f8c;
+            color: #087f8c;
+        }
+
+
+        /* ================================
+           MOBILE
+        ================================= */
+
+        @media(max-width: 800px) {
+
+            .intelligence-page {
+                padding: 28px 18px 50px;
+            }
+
+            .chat-messages {
+                height: 420px;
+            }
+
+            .message-bubble {
+                max-width: 88%;
+            }
+
+            .chat-form {
+                flex-direction: column;
+            }
+
+            .send-btn {
+                height: 44px;
+            }
+
+            .chat-top {
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================
+     HEADER
+================================= -->
+
+<header class="app-header">
+
+    <a href="/" class="app-logo">
+
+        <div class="logo-box">
+            +
+        </div>
+
+        <div class="logo-text">
+
+            <strong>IVDP</strong>
+
+            <span>
+                Intelligent Vector-Borne Disease Platform
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <nav class="app-nav">
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/mosquito">
+            Mosquito Detection
+        </a>
+
+        <a href="/risk">
+            Risk Analysis
+        </a>
+
+        <a href="/forecast">
+            Forecast
+        </a>
+
+        <a href="/hotspots">
+            Hotspots
+        </a>
+
+        <a href="/intelligence" class="active">
+            AI Intelligence
+        </a>
+
+    </nav>
+
+
+    <div class="system-status">
+
+        <span class="status-dot"></span>
+
+        LIVE
+
+    </div>
+
+</header>
+
+
+
+<!-- ================================
+     MAIN
+================================= -->
+
+<main class="intelligence-page">
+
+
+    <!-- PAGE HEADER -->
+
+    <section class="intelligence-header">
+
+        <div class="eyebrow">
+            GENERATIVE AI • PUBLIC HEALTH SUPPORT
+        </div>
+
+        <h1>
+            AI <span>Intelligence</span>
+        </h1>
+
+        <p>
+            Ask questions about vector-borne diseases,
+            environmental risk, mosquito surveillance,
+            outbreaks and preventive measures.
+        </p>
+
+    </section>
+
+
+
+    <!-- ================================
+         CHAT
+    ================================= -->
+
+    <section class="chat-card">
+
+
+        <!-- CHAT TOP -->
+
+        <div class="chat-top">
+
+            <div class="ai-title">
+
+                <div class="ai-icon">
+                    ✦
+                </div>
+
+                <div>
+
+                    <strong>
+                        IVDP AI Assistant
+                    </strong>
+
+                    <span>
+                        Vector-borne disease intelligence assistant
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="ai-status">
+
+                <span class="ai-status-dot"></span>
+
+                AI ONLINE
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================
+             MESSAGES
+        ================================= -->
+
+        <div class="chat-messages"
+             id="chatMessages">
+
+
+            <div class="message bot">
+
+                <div class="message-bubble">
+
+Hello! I'm the IVDP AI Intelligence Assistant.
+
+I can help you understand dengue, malaria, chikungunya, mosquito activity, environmental risk, outbreak prevention and surveillance.
+
+What would you like to know?
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================================
+             INPUT
+        ================================= -->
+
+        <div class="chat-input-area">
+
+
+            <form class="chat-form"
+                  id="chatForm">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask about dengue, mosquitoes, risk, outbreaks..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="send-btn"
+                    id="sendBtn">
+
+                    SEND
+
+                </button>
+
+            </form>
+
+
+            <div class="suggestions">
+
+                <button
+                    type="button"
+                    class="suggestion"
+                    onclick="askSuggestion('What is dengue and how does it spread?')">
+
+                    What is dengue?
+
+                </button>
+
+                <button
+                    type="button"
+                    class="suggestion"
+                    onclick="askSuggestion('How does rainfall affect mosquito breeding?')">
+
+                    Rainfall & mosquitoes
+
+                </button>
+
+                <button
+                    type="button"
+                    class="suggestion"
+                    onclick="askSuggestion('What environmental conditions increase dengue risk?')">
+
+                    Environmental risk
+
+                </button>
+
+                <button
+                    type="button"
+                    class="suggestion"
+                    onclick="askSuggestion('How can mosquito-borne disease outbreaks be prevented?')">
+
+                    Prevention
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+const chatForm =
+    document.getElementById("chatForm");
+
+const userInput =
+    document.getElementById("userInput");
+
+const chatMessages =
+    document.getElementById("chatMessages");
+
+const sendBtn =
+    document.getElementById("sendBtn");
+
+
+
+/* ================================
+   ADD MESSAGE
+================================ */
+
+function addMessage(text, type) {
+
+    const message =
+        document.createElement("div");
+
+    message.className =
+        "message " + type;
+
+
+    const bubble =
+        document.createElement("div");
+
+    bubble.className =
+        "message-bubble";
+
+    bubble.textContent =
+        text;
+
+
+    message.appendChild(bubble);
+
+    chatMessages.appendChild(message);
+
+
+    chatMessages.scrollTop =
+        chatMessages.scrollHeight;
+
+}
+
+
+
+/* ================================
+   TYPING
+================================ */
+
+function showTyping() {
+
+    const message =
+        document.createElement("div");
+
+    message.className =
+        "message bot";
+
+    message.id =
+        "typingMessage";
+
+
+    const bubble =
+        document.createElement("div");
+
+    bubble.className =
+        "message-bubble typing";
+
+    bubble.textContent =
+        "IVDP AI is thinking...";
+
+
+    message.appendChild(bubble);
+
+    chatMessages.appendChild(message);
+
+
+    chatMessages.scrollTop =
+        chatMessages.scrollHeight;
+
+}
+
+
+
+function removeTyping() {
+
+    const typing =
+        document.getElementById(
+            "typingMessage"
+        );
+
+    if (typing) {
+        typing.remove();
+    }
+
+}
+
+
+
+/* ================================
+   SEND MESSAGE
+================================ */
+
+async function sendMessage(text) {
+
+    text = text.trim();
+
+    if (!text) {
+        return;
+    }
+
+
+    addMessage(
+        text,
+        "user"
+    );
+
+
+    userInput.value = "";
+
+    sendBtn.disabled = true;
+
+    showTyping();
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/intelligence",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: text
+                    })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        removeTyping();
+
+
+        if (!response.ok) {
+
+            addMessage(
+                data.error ||
+                "Unable to connect to the AI service.",
+                "bot"
+            );
+
+            return;
+        }
+
+
+        addMessage(
+            data.reply ||
+            "I couldn't generate a response.",
+            "bot"
+        );
+
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        removeTyping();
+
+        addMessage(
+            "Unable to connect to the IVDP AI service. Please check that the Flask server is running.",
+            "bot"
+        );
+
+    }
+
+    finally {
+
+        sendBtn.disabled = false;
+
+        userInput.focus();
+
+    }
+
+}
+
+
+
+/* ================================
+   FORM SUBMIT
+================================ */
+
+chatForm.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        sendMessage(
+            userInput.value
+        );
+
+    }
+);
+
+
+
+/* ================================
+   SUGGESTIONS
+================================ */
+
+function askSuggestion(text) {
+
+    userInput.value = text;
+
+    sendMessage(text);
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

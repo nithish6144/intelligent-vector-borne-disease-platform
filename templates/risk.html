@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IVDP | Risk Analysis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+
+        .risk-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 42px 48px 70px;
+        }
+
+        .risk-header {
+            margin-bottom: 30px;
+        }
+
+        .risk-header h1 {
+            font-size: 36px;
+            letter-spacing: -1.5px;
+            margin-bottom: 8px;
+        }
+
+        .risk-header h1 span {
+            color: #087f8c;
+        }
+
+        .risk-header p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .risk-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .risk-card {
+            background: white;
+            border: 1px solid #e3ecef;
+            border-radius: 17px;
+            padding: 28px;
+            box-shadow: 0 8px 30px rgba(20, 50, 60, 0.07);
+        }
+
+        .risk-card h2 {
+            font-size: 18px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            color: #60747b;
+            letter-spacing: .7px;
+            margin-bottom: 8px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce7e9;
+            border-radius: 9px;
+            background: #f9fbfb;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: #087f8c;
+            background: white;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #087f8c, #16a085);
+            color: white;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .calculate-btn:hover {
+            box-shadow: 0 8px 20px rgba(8,127,140,.2);
+            transform: translateY(-1px);
+        }
+
+        .result-card {
+            background: linear-gradient(145deg, #ffffff, #f1f9f9);
+        }
+
+        .result-placeholder {
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .result-content {
+            display: none;
+        }
+
+        .result-location {
+            color: #718096;
+            font-size: 10px;
+            margin-bottom: 20px;
+        }
+
+        .result-score {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .result-score strong {
+            font-size: 64px;
+            letter-spacing: -4px;
+            color: #087f8c;
+        }
+
+        .result-score span {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .result-level {
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .risk-progress {
+            height: 7px;
+            background: #e6eeee;
+            border-radius: 10px;
+            margin: 20px 0 25px;
+            overflow: hidden;
+        }
+
+        .risk-progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            transition: width 1s ease;
+        }
+
+        .components {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 9px;
+        }
+
+        .component {
+            background: white;
+            border: 1px solid #e3ecef;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .component span {
+            display: block;
+            color: #718096;
+            font-size: 8px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .component strong {
+            font-size: 17px;
+        }
+
+        .explanation {
+            margin-top: 22px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #edf8f8;
+            color: #48666c;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        @media(max-width:800px) {
+
+            .risk-page {
+                padding: 28px 18px 50px;
+            }
+
+            .risk-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .components {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header class="app-header">
+
+    <a href="/" class="brand">
+
+        <div class="brand-icon">+</div>
+
+        <div class="brand-text">
+
+            <strong>IVDP</strong>
+
+            <span>
+                Intelligent Vector-Borne Disease Platform
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <nav class="main-nav">
+
+        <a href="/">Dashboard</a>
+
+        <a href="/mosquito">Mosquito Detection</a>
+
+        <a href="/risk" class="active">
+            Risk Analysis
+        </a>
+
+        <a href="/forecast">Forecast</a>
+
+        <a href="/hotspots">Hotspots</a>
+
+        <a href="/intelligence">AI Intelligence</a>
+
+    </nav>
+
+
+    <div class="live-status">
+
+        <span class="live-dot"></span>
+
+        LIVE
+
+    </div>
+
+</header>
+
+
+
+<main class="risk-page">
+
+    <section class="risk-header">
+
+        <span class="section-tag">
+            ENVIRONMENTAL RISK ENGINE
+        </span>
+
+        <h1>
+            Disease <span>Risk Analysis</span>
+        </h1>
+
+        <p>
+            Evaluate vector-borne disease risk using environmental
+            and location-specific conditions.
+        </p>
+
+    </section>
+
+
+
+    <section class="risk-layout">
+
+
+        <!-- INPUT -->
+
+        <div class="risk-card">
+
+            <span class="section-tag">
+                RISK PARAMETERS
+            </span>
+
+            <h2>
+                Environmental Conditions
+            </h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    LOCATION
+                </label>
+
+                <select id="district">
+
+                    <option value="Hyderabad">
+                        Hyderabad
+                    </option>
+
+                    <option value="Warangal">
+                        Warangal
+                    </option>
+
+                    <option value="Karimnagar">
+                        Karimnagar
+                    </option>
+
+                    <option value="Nizamabad">
+                        Nizamabad
+                    </option>
+
+                    <option value="Khammam">
+                        Khammam
+                    </option>
+
+                    <option value="Nalgonda">
+                        Nalgonda
+                    </option>
+
+                    <option value="Mahbubnagar">
+                        Mahbubnagar
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    DISEASE
+                </label>
+
+                <select id="disease">
+
+                    <option value="Dengue">
+                        Dengue
+                    </option>
+
+                    <option value="Chikungunya">
+                        Chikungunya
+                    </option>
+
+                    <option value="Malaria">
+                        Malaria
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    TEMPERATURE (°C)
+                </label>
+
+                <input
+                    id="temperature"
+                    type="number"
+                    step="0.1"
+                    value="28">
+                
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    HUMIDITY (%)
+                </label>
+
+                <input
+                    id="humidity"
+                    type="number"
+                    min="0"
+                    max="100"
+                    value="70">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    7-DAY RAINFALL (mm)
+                </label>
+
+                <input
+                    id="rainfall"
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    value="50">
+
+            </div>
+
+
+            <button
+                class="calculate-btn"
+                onclick="calculateRisk()">
+
+                ANALYZE DISEASE RISK
+
+            </button>
+
+        </div>
+
+
+
+        <!-- RESULT -->
+
+        <div class="risk-card result-card">
+
+            <span class="section-tag">
+                AI RISK ASSESSMENT
+            </span>
+
+
+            <div
+                id="placeholder"
+                class="result-placeholder">
+
+                Enter the environmental conditions<br>
+                and click <b>Analyze Disease Risk</b>.
+
+            </div>
+
+
+            <div
+                id="result"
+                class="result-content">
+
+                <div
+                    id="resultLocation"
+                    class="result-location">
+                </div>
+
+
+                <div class="result-score">
+
+                    <strong id="score">
+                        0
+                    </strong>
+
+                    <span>
+                        /100
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="level"
+                    class="result-level">
+                </div>
+
+
+                <div class="risk-progress">
+
+                    <div
+                        id="progress"
+                        class="risk-progress-fill">
+                    </div>
+
+                </div>
+
+
+                <div class="components">
+
+                    <div class="component">
+
+                        <span>
+                            TEMPERATURE
+                        </span>
+
+                        <strong id="tempScore">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="component">
+
+                        <span>
+                            HUMIDITY
+                        </span>
+
+                        <strong id="humidityScore">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="component">
+
+                        <span>
+                            RAINFALL
+                        </span>
+
+                        <strong id="rainScore">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="explanation"
+                    class="explanation">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<script>
+
+function calculateRisk() {
+
+    const district =
+        document.getElementById("district").value;
+
+    const disease =
+        document.getElementById("disease").value;
+
+    const temperature =
+        Number(
+            document.getElementById("temperature").value
+        );
+
+    const humidity =
+        Number(
+            document.getElementById("humidity").value
+        );
+
+    const rainfall =
+        Number(
+            document.getElementById("rainfall").value
+        );
+
+
+    /* TEMPERATURE */
+
+    let tempScore;
+
+    if (temperature >= 24 && temperature <= 32) {
+
+        tempScore = 100;
+
+    } else if (
+        (temperature >= 20 && temperature < 24) ||
+        (temperature > 32 && temperature <= 35)
+    ) {
+
+        tempScore = 70;
+
+    } else {
+
+        tempScore = 40;
+
+    }
+
+
+    /* HUMIDITY */
+
+    let humidityScore;
+
+    if (humidity >= 70 && humidity <= 90) {
+
+        humidityScore = 100;
+
+    } else if (humidity >= 50) {
+
+        humidityScore = 70;
+
+    } else if (humidity >= 40) {
+
+        humidityScore = 50;
+
+    } else {
+
+        humidityScore = 30;
+
+    }
+
+
+    /* RAINFALL */
+
+    let rainScore;
+
+    if (rainfall >= 50) {
+
+        rainScore = 100;
+
+    } else if (rainfall >= 25) {
+
+        rainScore = 75;
+
+    } else if (rainfall >= 10) {
+
+        rainScore = 50;
+
+    } else {
+
+        rainScore = 25;
+
+    }
+
+
+    /* FINAL SCORE */
+
+    let score = Math.round(
+        tempScore * 0.40 +
+        humidityScore * 0.30 +
+        rainScore * 0.30
+    );
+
+
+    let level;
+
+    if (score >= 80) {
+
+        level = "VERY HIGH";
+
+    } else if (score >= 60) {
+
+        level = "HIGH";
+
+    } else if (score >= 40) {
+
+        level = "MODERATE";
+
+    } else {
+
+        level = "LOW";
+
+    }
+
+
+    /* DISPLAY */
+
+    document.getElementById(
+        "placeholder"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "result"
+    ).style.display = "block";
+
+
+    document.getElementById(
+        "resultLocation"
+    ).textContent =
+        `${district} • ${disease}`;
+
+
+    document.getElementById(
+        "score"
+    ).textContent = score;
+
+
+    document.getElementById(
+        "level"
+    ).textContent =
+        level + " RISK";
+
+
+    document.getElementById(
+        "tempScore"
+    ).textContent =
+        tempScore;
+
+
+    document.getElementById(
+        "humidityScore"
+    ).textContent =
+        humidityScore;
+
+
+    document.getElementById(
+        "rainScore"
+    ).textContent =
+        rainScore;
+
+
+    document.getElementById(
+        "progress"
+    ).style.width =
+        score + "%";
+
+
+    let explanation =
+        `${disease} risk in ${district} is currently `
+        + `${level.toLowerCase()} based on the supplied `
+        + `environmental conditions. `;
+
+
+    if (rainfall >= 50) {
+
+        explanation +=
+            "Recent rainfall is contributing significantly "
+            + "to the environmental risk.";
+
+    } else if (rainfall < 10) {
+
+        explanation +=
+            "Low rainfall is currently contributing less "
+            + "to the environmental risk.";
+
+    } else {
+
+        explanation +=
+            "Rainfall is providing a moderate contribution "
+            + "to the overall risk.";
+
+    }
+
+
+    document.getElementById(
+        "explanation"
+    ).textContent =
+        explanation;
+
+}
+
+</script>
+
+
+</body>
+</html>
