@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 2
+names: ['Aedes_aegypti', 'outros']
+
+roboflow:
+  workspace: mosquito-f7pjs
+  project: aedes-aegypti
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/mosquito-f7pjs/aedes-aegypti/dataset/2

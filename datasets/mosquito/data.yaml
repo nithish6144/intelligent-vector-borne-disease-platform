@@ -1,0 +1,21 @@
+# Ultralytics YOLO detection dataset config for IVDP.
+#
+# Layout (this file sits in datasets/mosquito/):
+#   images/train/*.jpg   labels/train/*.txt
+#   images/val/*.jpg     labels/val/*.txt
+#   images/test/*.jpg    labels/test/*.txt   (optional)
+#
+# Each label file has one line per mosquito:  <class_id> <x_c> <y_c> <w> <h>
+# (coordinates normalised to 0-1).
+#
+# Edit `names` to match YOUR dataset. Keep the genus word (aedes / anopheles /
+# culex) inside each class name so the app can attach disease information,
+# e.g. "aedes_aegypti" or "culex_quinquefasciatus".
+
+train: images/train
+val: images/val
+
+names:
+  0: aedes
+  1: anopheles
+  2: culex

@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IVDP | Mosquito Detection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+
+        /* ================= HEADER ================= */
+
+        .top-header {
+            height: 64px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5eef0;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 300px;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #078b91;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(8,127,140,.18);
+        }
+
+        .brand-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #12333d;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-size: 7px;
+            color: #7b8f96;
+            margin-top: 5px;
+        }
+
+        .main-nav {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #60747b;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 10px 13px;
+            border-radius: 9px;
+            white-space: nowrap;
+        }
+
+        .main-nav a:hover {
+            color: #087f8c;
+            background: #f0f8f8;
+        }
+
+        .main-nav a.active {
+            background: #e8f6f6;
+            color: #087f8c;
+        }
+
+        .live-status {
+            margin-left: 18px;
+            color: #087f8c;
+            font-size: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .live-status span {
+            width: 6px;
+            height: 6px;
+            background: #14a57a;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+
+        /* ================= PAGE ================= */
+
+        .mosquito-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 42px 48px 70px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #078b91;
+        }
+
+        .page-header h1 {
+            margin: 8px 0 9px;
+            font-size: 38px;
+            letter-spacing: -1.5px;
+            color: #092f3b;
+        }
+
+        .page-header h1 span {
+            color: #087f8c;
+        }
+
+        .page-header p {
+            color: #718096;
+            font-size: 13px;
+            max-width: 700px;
+        }
+
+
+        /* ================= MAIN GRID ================= */
+
+        .detection-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detection-card {
+            background: white;
+            border: 1px solid #e3ecef;
+            border-radius: 17px;
+            padding: 28px;
+            box-shadow: 0 8px 30px rgba(20,50,60,.07);
+        }
+
+        .card-eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #078b91;
+            margin-bottom: 7px;
+        }
+
+        .detection-card h2 {
+            margin: 0 0 22px;
+            font-size: 19px;
+            color: #092f3b;
+        }
+
+
+        /* ================= UPLOAD ================= */
+
+        .upload-area {
+            border: 2px dashed #cbdfe2;
+            border-radius: 14px;
+            min-height: 310px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            box-sizing: border-box;
+            background: #f9fcfc;
+            transition: .2s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: #078b91;
+            background: #f0f9f9;
+        }
+
+        .upload-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: #e6f6f5;
+            color: #078b91;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .upload-area h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: #173b46;
+        }
+
+        .upload-area p {
+            margin: 0 0 18px;
+            font-size: 11px;
+            color: #718096;
+        }
+
+        .browse-btn {
+            background: linear-gradient(135deg, #087f8c, #16a085);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 22px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .browse-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 7px 18px rgba(8,127,140,.2);
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 13px;
+            font-size: 10px;
+            color: #087f8c;
+            font-weight: 700;
+        }
+
+
+        /* ================= PREVIEW ================= */
+
+        .preview-container {
+            display: none;
+            margin-top: 18px;
+        }
+
+        .preview-container img {
+            width: 100%;
+            max-height: 230px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #f3f7f8;
+            border: 1px solid #e0eaec;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            margin-top: 14px;
+            border: none;
+            padding: 13px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #087f8c, #16a085);
+            color: white;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+
+        /* ================= RESULT ================= */
+
+        .result-card {
+            background: linear-gradient(145deg, #ffffff, #f1f9f9);
+        }
+
+        .result-placeholder {
+            min-height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #718096;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .result-placeholder strong {
+            color: #087f8c;
+        }
+
+        .result-content {
+            display: none;
+        }
+
+        .detected-image {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            background: #f3f7f8;
+            border-radius: 12px;
+            border: 1px solid #dfeaec;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            color: #092f3b;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .result-subtitle {
+            color: #718096;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .result-box {
+            background: white;
+            border: 1px solid #e1ecee;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .result-box span {
+            display: block;
+            color: #718096;
+            font-size: 9px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .result-box strong {
+            color: #087f8c;
+            font-size: 18px;
+        }
+
+
+        /* ================= INFO ================= */
+
+        .info-section {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .info-card {
+            background: white;
+            border: 1px solid #e3ecef;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 13px;
+            color: #123b48;
+            margin: 0 0 8px;
+        }
+
+        .info-card p {
+            margin: 0;
+            color: #718096;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 850px) {
+
+            .top-header {
+                padding: 0 18px;
+            }
+
+            .brand {
+                min-width: auto;
+            }
+
+            .brand-subtitle {
+                display: none;
+            }
+
+            .main-nav a {
+                padding: 8px 6px;
+                font-size: 9px;
+            }
+
+            .detection-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .mosquito-page {
+                padding: 30px 18px 50px;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='mosquito_detection.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="top-header">
+
+        <div class="brand">
+
+            <div class="brand-icon">+</div>
+
+            <div class="brand-text">
+
+                <div class="brand-name">
+                    IVDP
+                </div>
+
+                <div class="brand-subtitle">
+                    Intelligent Vector-Borne Disease Platform
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="main-nav">
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('mosquito') }}" class="active">
+                Mosquito Detection
+            </a>
+
+            <a href="{{ url_for('risk') }}">
+                Risk Analysis
+            </a>
+
+            <a href="{{ url_for('forecast') }}">
+                Forecast
+            </a>
+
+            <a href="{{ url_for('hotspots') }}">
+                Hotspots
+            </a>
+
+            <a href="{{ url_for('intelligence') }}">
+                AI Intelligence
+            </a>
+
+        </nav>
+
+
+        <div class="live-status">
+            <span></span>
+            LIVE
+        </div>
+
+    </header>
+
+
+    <!-- ================= PAGE ================= -->
+
+    <main class="mosquito-page">
+
+
+        <section class="page-header">
+
+            <div class="eyebrow">
+                COMPUTER VISION SURVEILLANCE
+            </div>
+
+            <h1>
+                Mosquito <span>Detection</span>
+            </h1>
+
+            <p>
+                Upload a mosquito image to identify the species using
+                AI-powered computer vision and estimate the detection confidence.
+            </p>
+
+        </section>
+
+
+        <!-- ================= DETECTION ================= -->
+
+        <section class="detection-layout">
+
+
+            <!-- UPLOAD CARD -->
+
+            <div class="detection-card">
+
+                <div class="card-eyebrow">
+                    IMAGE ANALYSIS
+                </div>
+
+                <h2>
+                    Upload Mosquito Image
+                </h2>
+
+
+                <form method="POST"
+                      action="{{ url_for('mosquito') }}"
+                      enctype="multipart/form-data"
+                      id="mosquitoForm">
+
+
+                    <div class="upload-area" id="uploadArea">
+
+                        <div class="upload-icon">
+                            🦟
+                        </div>
+
+                        <h3>
+                            Drop mosquito image here
+                        </h3>
+
+                        <p>
+                            Supported formats: JPG, JPEG, PNG
+                        </p>
+
+                        <label for="imageInput"
+                               class="browse-btn">
+                            CHOOSE IMAGE
+                        </label>
+
+                        <input type="file"
+                               id="imageInput"
+                               name="image"
+                               accept="image/png,image/jpeg,image/jpg">
+
+                        <div class="file-name"
+                             id="fileName"></div>
+
+                    </div>
+
+
+                    <div class="preview-container"
+                         id="previewContainer">
+
+                        <img id="previewImage"
+                             alt="Mosquito preview">
+
+                        <button type="submit"
+                                class="analyze-btn">
+                            ANALYZE MOSQUITO
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- RESULT CARD -->
+
+            <div class="detection-card result-card">
+
+                <div class="card-eyebrow">
+                    AI DETECTION RESULT
+                </div>
+
+                <div id="detectError"
+                     class="detect-error"></div>
+
+                <div id="resultPlaceholder"
+                     class="result-placeholder">
+
+                    <div>
+                        <strong>Upload an image</strong><br>
+                        and click Analyze Mosquito<br>
+                        to view the detection result.
+                    </div>
+
+                </div>
+
+
+                <div id="resultContent"
+                     class="result-content">
+
+                    <img id="resultImage"
+                         class="detected-image"
+                         alt="Detection result">
+
+                    <div class="result-title"
+                         id="speciesName">
+                        Mosquito Species
+                    </div>
+
+                    <div class="result-subtitle">
+                        Computer vision classification
+                    </div>
+
+                    <div class="result-grid">
+
+                        <div class="result-box">
+
+                            <span>
+                                DETECTED SPECIES
+                            </span>
+
+                            <strong id="speciesResult">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="result-box">
+
+                            <span>
+                                CONFIDENCE
+                            </span>
+
+                            <strong id="confidenceResult">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="result-grid result-grid-extra">
+
+                        <div class="result-box">
+                            <span>MOSQUITOES FOUND</span>
+                            <strong id="detectionCount">—</strong>
+                        </div>
+
+                        <div class="result-box">
+                            <span>INFERENCE TIME</span>
+                            <strong id="inferenceTime">—</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="species-facts" id="speciesFacts"></div>
+
+                    <div class="disease-tags" id="diseaseTags"></div>
+
+                    <div class="detection-list" id="detectionList"></div>
+
+                    <div class="model-note" id="modelNote"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= INFORMATION ================= -->
+
+        <section class="info-section">
+
+
+            <div class="info-card">
+
+                <h3>
+                    🧠 AI-Powered Detection
+                </h3>
+
+                <p>
+                    The platform uses computer vision to analyze mosquito
+                    images and identify relevant species.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <h3>
+                    🎯 Confidence Analysis
+                </h3>
+
+                <p>
+                    Each detection can provide a confidence value indicating
+                    how strongly the model supports the predicted species.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <h3>
+                    📊 Disease Intelligence
+                </h3>
+
+                <p>
+                    Species detection can support downstream disease-risk
+                    analysis and vector surveillance.
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        const imageInput =
+            document.getElementById("imageInput");
+
+        const uploadArea =
+            document.getElementById("uploadArea");
+
+        const previewContainer =
+            document.getElementById("previewContainer");
+
+        const previewImage =
+            document.getElementById("previewImage");
+
+        const fileName =
+            document.getElementById("fileName");
+
+
+        imageInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            fileName.textContent = file.name;
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                previewImage.src =
+                    event.target.result;
+
+                previewContainer.style.display =
+                    "block";
+
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+
+        uploadArea.addEventListener("dragover", function (event) {
+
+            event.preventDefault();
+
+            uploadArea.classList.add("dragover");
+
+        });
+
+
+        uploadArea.addEventListener("dragleave", function () {
+
+            uploadArea.classList.remove("dragover");
+
+        });
+
+
+        uploadArea.addEventListener("drop", function (event) {
+
+            event.preventDefault();
+
+            uploadArea.classList.remove("dragover");
+
+            const file = event.dataTransfer.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            imageInput.files =
+                event.dataTransfer.files;
+
+            fileName.textContent =
+                file.name;
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                previewImage.src =
+                    event.target.result;
+
+                previewContainer.style.display =
+                    "block";
+
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+    </script>
+
+    <script src="{{ url_for('static', filename='mosquito_detection.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IVDP | Outbreak Forecast</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='styles.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        /* ================= HEADER ================= */
+
+        .top-header {
+            height: 64px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5eef0;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 300px;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #078b91;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(8,127,140,.18);
+        }
+
+        .brand-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #12333d;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-size: 7px;
+            color: #7b8f96;
+            margin-top: 5px;
+        }
+
+        .main-nav {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #60747b;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 10px 13px;
+            border-radius: 9px;
+            white-space: nowrap;
+        }
+
+        .main-nav a:hover {
+            color: #087f8c;
+            background: #f0f8f8;
+        }
+
+        .main-nav a.active {
+            background: #e8f6f6;
+            color: #087f8c;
+        }
+
+        .live-status {
+            margin-left: 18px;
+            color: #087f8c;
+            font-size: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .live-status span {
+            width: 6px;
+            height: 6px;
+            background: #14a57a;
+            border-radius: 50%;
+        }
+
+
+        /* ================= FORECAST PAGE ================= */
+
+        .forecast-page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 55px 30px 80px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            margin: 8px 0 10px;
+            font-size: 42px;
+            color: #092f3b;
+            letter-spacing: -1.5px;
+        }
+
+        .page-heading p {
+            color: #607985;
+            max-width: 650px;
+            margin: 0;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #078b91;
+        }
+
+        .location-badge {
+            background: #e8f7f5;
+            border: 1px solid #c9e8e5;
+            padding: 13px 18px;
+            border-radius: 12px;
+            color: #17616b;
+            font-weight: 700;
+        }
+
+
+        /* ================= SUMMARY ================= */
+
+        .forecast-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .forecast-card {
+            background: white;
+            border: 1px solid #dce9ed;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 25px rgba(20,70,80,.06);
+        }
+
+        .card-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #718893;
+            margin-bottom: 12px;
+        }
+
+        .forecast-card strong {
+            display: block;
+            font-size: 28px;
+            color: #078894;
+        }
+
+        .forecast-card small {
+            color: #718893;
+        }
+
+
+        /* ================= GRAPH ================= */
+
+        .forecast-panel {
+            background: white;
+            border: 1px solid #dce9ed;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(20,70,80,.06);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header h2 {
+            margin: 7px 0 0;
+            color: #092f3b;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            color: #607985;
+            font-size: 13px;
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .legend i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .legend-rain {
+            background: #19a974;
+        }
+
+        .legend-temp {
+            background: #0b8794;
+        }
+
+        .chart-container {
+            height: 370px;
+            margin-top: 25px;
+        }
+
+
+        /* ================= DAILY ================= */
+
+        .daily-section {
+            margin-top: 45px;
+        }
+
+        .daily-section h2 {
+            color: #092f3b;
+            margin-top: 8px;
+            margin-bottom: 22px;
+        }
+
+        .daily-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .daily-card {
+            background: white;
+            border: 1px solid #dce9ed;
+            border-radius: 17px;
+            padding: 20px;
+            transition: .25s ease;
+        }
+
+        .daily-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(20,80,90,.1);
+        }
+
+        .daily-date {
+            font-weight: 800;
+            font-size: 17px;
+            color: #123b48;
+        }
+
+        .daily-risk {
+            display: inline-block;
+            margin: 10px 0 18px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .very-high {
+            background: #ffe8e8;
+            color: #e53935;
+        }
+
+        .high {
+            background: #fff0df;
+            color: #e87918;
+        }
+
+        .moderate {
+            background: #fff8d9;
+            color: #a77b00;
+        }
+
+        .low {
+            background: #e4f7ec;
+            color: #17834e;
+        }
+
+        .daily-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .daily-values div {
+            background: #f4f8fa;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .daily-values span {
+            display: block;
+            font-size: 9px;
+            color: #81939c;
+            margin-bottom: 5px;
+        }
+
+        .daily-values strong {
+            color: #123b48;
+        }
+
+        .risk-number {
+            margin-top: 18px;
+            font-size: 11px;
+            color: #718893;
+        }
+
+        .risk-number strong {
+            float: right;
+            color: #078894;
+            font-size: 13px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 900px) {
+
+            .forecast-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .daily-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .forecast-summary,
+            .daily-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .forecast-page {
+                padding: 30px 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 32px;
+            }
+
+            .top-header {
+                padding: 0 15px;
+            }
+
+            .brand {
+                min-width: auto;
+            }
+
+            .brand-subtitle {
+                display: none;
+            }
+
+            .main-nav a {
+                padding: 8px 5px;
+                font-size: 9px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="top-header">
+
+        <div class="brand">
+
+            <div class="brand-icon">+</div>
+
+            <div class="brand-text">
+
+                <div class="brand-name">
+                    IVDP
+                </div>
+
+                <div class="brand-subtitle">
+                    Intelligent Vector-Borne Disease Platform
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="main-nav">
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('mosquito') }}">
+                Mosquito Detection
+            </a>
+
+            <a href="{{ url_for('risk') }}">
+                Risk Analysis
+            </a>
+
+            <a href="{{ url_for('forecast') }}" class="active">
+                Forecast
+            </a>
+
+            <a href="{{ url_for('hotspots') }}">
+                Hotspots
+            </a>
+
+            <a href="{{ url_for('intelligence') }}">
+                AI Intelligence
+            </a>
+
+        </nav>
+
+
+        <div class="live-status">
+            <span></span>
+            LIVE
+        </div>
+
+    </header>
+
+
+    <!-- ================= FORECAST BODY ================= -->
+
+    <main class="forecast-page">
+
+        <section class="page-heading">
+
+            <div>
+
+                <div class="eyebrow">
+                    PREDICTIVE SURVEILLANCE
+                </div>
+
+                <h1>
+                    Outbreak Forecast
+                </h1>
+
+                <p>
+                    Monitor upcoming environmental conditions and identify
+                    potential changes in vector-borne disease risk.
+                </p>
+
+            </div>
+
+
+            <div class="location-badge">
+                📍 Hyderabad, Telangana
+            </div>
+
+        </section>
+
+
+        <!-- ================= SUMMARY CARDS ================= -->
+
+        <section class="forecast-summary">
+
+            <div class="forecast-card">
+
+                <span class="card-label">
+                    FORECAST PERIOD
+                </span>
+
+                <strong>
+                    7 Days
+                </strong>
+
+                <small>
+                    Live weather projection
+                </small>
+
+            </div>
+
+
+            <div class="forecast-card">
+
+                <span class="card-label">
+                    7-DAY RAINFALL
+                </span>
+
+                <strong>
+                    46.5 mm
+                </strong>
+
+                <small>
+                    Expected precipitation
+                </small>
+
+            </div>
+
+
+            <div class="forecast-card">
+
+                <span class="card-label">
+                    TEMPERATURE
+                </span>
+
+                <strong>
+                    21.8° – 33.4°C
+                </strong>
+
+                <small>
+                    Forecast range
+                </small>
+
+            </div>
+
+
+            <div class="forecast-card">
+
+                <span class="card-label">
+                    ENVIRONMENTAL RISK
+                </span>
+
+                <strong>
+                    88/100
+                </strong>
+
+                <small>
+                    VERY HIGH
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CHART ================= -->
+
+        <section class="forecast-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        WEATHER INTELLIGENCE
+                    </div>
+
+                    <h2>
+                        7-Day Environmental Forecast
+                    </h2>
+
+                </div>
+
+
+                <div class="legend">
+
+                    <span>
+                        <i class="legend-rain"></i>
+                        Rainfall
+                    </span>
+
+                    <span>
+                        <i class="legend-temp"></i>
+                        Temperature
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-container">
+
+                <canvas id="forecastChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DAILY FORECAST ================= -->
+
+        <section class="daily-section">
+
+            <div class="eyebrow">
+                DAILY OUTLOOK
+            </div>
+
+            <h2>
+                Environmental Risk by Day
+            </h2>
+
+
+            <div class="daily-grid">
+
+
+                <div class="daily-card">
+
+                    <div class="daily-date">
+                        17 Sept
+                    </div>
+
+                    <span class="daily-risk very-high">
+                        VERY HIGH
+                    </span>
+
+                    <div class="daily-values">
+
+                        <div>
+                            <span>TEMP</span>
+                            <strong>33.4°C</strong>
+                        </div>
+
+                        <div>
+                            <span>RAIN</span>
+                            <strong>7.0 mm</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-number">
+                        Risk Score
+                        <strong>88/100</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="daily-card">
+
+                    <div class="daily-date">
+                        18 Sept
+                    </div>
+
+                    <span class="daily-risk high">
+                        HIGH
+                    </span>
+
+                    <div class="daily-values">
+
+                        <div>
+                            <span>TEMP</span>
+                            <strong>31.3°C</strong>
+                        </div>
+
+                        <div>
+                            <span>RAIN</span>
+                            <strong>5.5 mm</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-number">
+                        Risk Score
+                        <strong>82/100</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="daily-card">
+
+                    <div class="daily-date">
+                        19 Sept
+                    </div>
+
+                    <span class="daily-risk moderate">
+                        MODERATE
+                    </span>
+
+                    <div class="daily-values">
+
+                        <div>
+                            <span>TEMP</span>
+                            <strong>31.6°C</strong>
+                        </div>
+
+                        <div>
+                            <span>RAIN</span>
+                            <strong>0.5 mm</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-number">
+                        Risk Score
+                        <strong>65/100</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="daily-card">
+
+                    <div class="daily-date">
+                        20 Sept
+                    </div>
+
+                    <span class="daily-risk high">
+                        HIGH
+                    </span>
+
+                    <div class="daily-values">
+
+                        <div>
+                            <span>TEMP</span>
+                            <strong>30.7°C</strong>
+                        </div>
+
+                        <div>
+                            <span>RAIN</span>
+                            <strong>5.0 mm</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-number">
+                        Risk Score
+                        <strong>78/100</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="daily-card">
+
+                    <div class="daily-date">
+                        21 Sept
+                    </div>
+
+                    <span class="daily-risk moderate">
+                        MODERATE
+                    </span>
+
+                    <div class="daily-values">
+
+                        <div>
+                            <span>TEMP</span>
+                            <strong>30.7°C</strong>
+                        </div>
+
+                        <div>
+                            <span>RAIN</span>
+                            <strong>3.0 mm</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-number">
+                        Risk Score
+                        <strong>70/100</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="daily-card">
+
+                    <div class="daily-date">
+                        22 Sept
+                    </div>
+
+                    <span class="daily-risk very-high">
+                        VERY HIGH
+                    </span>
+
+                    <div class="daily-values">
+
+                        <div>
+                            <span>TEMP</span>
+                            <strong>30.3°C</strong>
+                        </div>
+
+                        <div>
+                            <span>RAIN</span>
+                            <strong>16.5 mm</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-number">
+                        Risk Score
+                        <strong>91/100</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="daily-card">
+
+                    <div class="daily-date">
+                        23 Sept
+                    </div>
+
+                    <span class="daily-risk high">
+                        HIGH
+                    </span>
+
+                    <div class="daily-values">
+
+                        <div>
+                            <span>TEMP</span>
+                            <strong>28.1°C</strong>
+                        </div>
+
+                        <div>
+                            <span>RAIN</span>
+                            <strong>8.0 mm</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="risk-number">
+                        Risk Score
+                        <strong>84/100</strong>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= CHART SCRIPT ================= -->
+
+    <script>
+
+        const ctx = document
+            .getElementById("forecastChart")
+            .getContext("2d");
+
+
+        new Chart(ctx, {
+
+            data: {
+
+                labels: [
+                    "17 Sept",
+                    "18 Sept",
+                    "19 Sept",
+                    "20 Sept",
+                    "21 Sept",
+                    "22 Sept",
+                    "23 Sept"
+                ],
+
+                datasets: [
+
+                    {
+                        type: "bar",
+
+                        label: "Rainfall",
+
+                        data: [
+                            7,
+                            5.5,
+                            0.5,
+                            5,
+                            3,
+                            16.5,
+                            8
+                        ],
+
+                        backgroundColor: "rgba(25,169,116,0.35)",
+
+                        borderColor: "#19a974",
+
+                        borderWidth: 1,
+
+                        yAxisID: "rainfall"
+
+                    },
+
+                    {
+                        type: "line",
+
+                        label: "Temperature",
+
+                        data: [
+                            33.4,
+                            31.3,
+                            31.6,
+                            30.7,
+                            30.7,
+                            30.3,
+                            28.1
+                        ],
+
+                        borderColor: "#0b8794",
+
+                        backgroundColor: "#0b8794",
+
+                        borderWidth: 3,
+
+                        tension: 0.35,
+
+                        pointRadius: 5,
+
+                        pointHoverRadius: 7,
+
+                        yAxisID: "temperature"
+
+                    }
+
+                ]
+
+            },
+
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                interaction: {
+                    mode: "index",
+                    intersect: false
+                },
+
+                scales: {
+
+                    temperature: {
+
+                        type: "linear",
+
+                        position: "left",
+
+                        min: 20,
+
+                        max: 34,
+
+                        title: {
+                            display: true,
+                            text: "Temperature (°C)"
+                        }
+
+                    },
+
+                    rainfall: {
+
+                        type: "linear",
+
+                        position: "right",
+
+                        min: 0,
+
+                        max: 18,
+
+                        title: {
+                            display: true,
+                            text: "Rainfall (mm)"
+                        },
+
+                        grid: {
+                            drawOnChartArea: false
+                        }
+
+                    }
+
+                },
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

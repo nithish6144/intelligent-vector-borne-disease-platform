@@ -1,0 +1,93 @@
+/* IVDP - additions for YOLO mosquito detection (mosquito.html only) */
+
+.detect-error {
+    display: none;
+    min-height: 310px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 8px;
+    color: #9b2c2c;
+    font-size: 12px;
+    line-height: 1.7;
+    padding: 0 10px;
+}
+
+.detect-error strong {
+    font-size: 14px;
+}
+
+.analyze-btn:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.result-grid-extra {
+    margin-top: 10px;
+}
+
+.result-grid-extra .result-box strong {
+    font-size: 15px;
+}
+
+.species-facts {
+    margin-top: 14px;
+    background: white;
+    border: 1px solid #e1ecee;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #4a5b63;
+}
+
+.species-facts b {
+    color: #173b46;
+}
+
+.disease-tags {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.disease-tags span {
+    background: #e6f6f5;
+    color: #087f8c;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.detection-list {
+    margin-top: 14px;
+    display: grid;
+    gap: 6px;
+}
+
+.detection-list .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    background: white;
+    border: 1px solid #e1ecee;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #173b46;
+}
+
+.detection-list .row em {
+    font-style: normal;
+    color: #087f8c;
+    font-weight: 800;
+}
+
+.model-note {
+    margin-top: 12px;
+    font-size: 10px;
+    color: #718096;
+}

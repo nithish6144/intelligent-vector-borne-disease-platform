@@ -1,0 +1,8 @@
+# --- existing platform ---
+Flask>=3.0
+requests>=2.31
+python-dotenv>=1.0
+
+# --- mosquito recognition (YOLO) ---
+ultralytics>=8.3        # pulls in torch, torchvision, opencv-python, numpy
+Pillow>=10.0

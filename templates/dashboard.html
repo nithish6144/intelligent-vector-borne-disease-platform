@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IVDP | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+
+<body>
+
+    <!-- ==================================================
+         HEADER
+    =================================================== -->
+
+    <header class="app-header">
+
+        <a href="/" class="brand">
+
+            <div class="brand-icon">
+                +
+            </div>
+
+            <div class="brand-text">
+                <strong>IVDP</strong>
+                <span>Intelligent Vector-Borne Disease Platform</span>
+            </div>
+
+        </a>
+
+
+        <nav class="main-nav">
+
+            <a href="/" class="active">
+                Dashboard
+            </a>
+
+            <a href="/mosquito">
+                Mosquito Detection
+            </a>
+
+            <a href="/risk">
+                Risk Analysis
+            </a>
+
+            <a href="/forecast">
+                Forecast
+            </a>
+
+            <a href="/hotspots">
+                Hotspots
+            </a>
+
+            <a href="/intelligence">
+                AI Intelligence
+            </a>
+
+        </nav>
+
+
+        <div class="live-status">
+
+            <span class="live-dot"></span>
+
+            LIVE
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==================================================
+         MAIN
+    =================================================== -->
+
+    <main class="dashboard-container">
+
+
+        <!-- ==================================================
+             PAGE INTRO
+        =================================================== -->
+
+        <section class="dashboard-intro">
+
+            <div>
+
+                <span class="section-tag">
+                    PUBLIC HEALTH MONITORING
+                </span>
+
+                <h1>
+                    Vector-Borne Disease
+                    <span>Intelligence</span>
+                </h1>
+
+                <p>
+                    Monitor environmental conditions and vector
+                    risk across your location and Telangana.
+                </p>
+
+            </div>
+
+
+            <div class="data-status">
+
+                <span class="live-dot"></span>
+
+                Live weather data
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             CURRENT LOCATION
+        =================================================== -->
+
+        <section class="location-section">
+
+
+            <div class="section-title">
+
+                <div>
+
+                    <span class="section-tag">
+                        YOUR LOCATION
+                    </span>
+
+                    <h2 id="locationName">
+                        Detecting location...
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="location-button"
+                    onclick="detectLocation()">
+
+                    📍 Detect My Location
+
+                </button>
+
+            </div>
+
+
+
+            <div class="location-grid">
+
+
+                <!-- RISK -->
+
+                <div class="location-risk-card">
+
+                    <span class="card-label">
+                        ENVIRONMENTAL RISK
+                    </span>
+
+                    <div class="risk-score">
+
+                        <strong id="locationRisk">
+                            --
+                        </strong>
+
+                        <span>/100</span>
+
+                    </div>
+
+
+                    <div
+                        id="locationRiskLevel"
+                        class="risk-level">
+                        CALCULATING
+                    </div>
+
+
+                    <div class="risk-bar">
+
+                        <div
+                            id="locationRiskBar"
+                            class="risk-bar-fill">
+                        </div>
+
+                    </div>
+
+
+                    <p>
+                        Based on current environmental
+                        conditions.
+                    </p>
+
+                </div>
+
+
+
+                <!-- TEMPERATURE -->
+
+                <div class="weather-card">
+
+                    <span class="card-label">
+                        TEMPERATURE
+                    </span>
+
+                    <div class="weather-value">
+
+                        <span class="weather-symbol">
+                            🌡️
+                        </span>
+
+                        <strong id="locationTemperature">
+                            --°C
+                        </strong>
+
+                    </div>
+
+                    <p>
+                        Current temperature
+                    </p>
+
+                </div>
+
+
+
+                <!-- HUMIDITY -->
+
+                <div class="weather-card">
+
+                    <span class="card-label">
+                        HUMIDITY
+                    </span>
+
+                    <div class="weather-value">
+
+                        <span class="weather-symbol">
+                            💧
+                        </span>
+
+                        <strong id="locationHumidity">
+                            --%
+                        </strong>
+
+                    </div>
+
+                    <p>
+                        Relative humidity
+                    </p>
+
+                </div>
+
+
+
+                <!-- RAINFALL -->
+
+                <div class="weather-card">
+
+                    <span class="card-label">
+                        7-DAY RAINFALL
+                    </span>
+
+                    <div class="weather-value">
+
+                        <span class="weather-symbol">
+                            🌧️
+                        </span>
+
+                        <strong id="locationRainfall">
+                            -- mm
+                        </strong>
+
+                    </div>
+
+                    <p>
+                        Forecast accumulation
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             TELANGANA OVERVIEW
+        =================================================== -->
+
+        <section class="state-section">
+
+
+            <div class="section-title">
+
+                <div>
+
+                    <span class="section-tag">
+                        STATE OVERVIEW
+                    </span>
+
+                    <h2>
+                        Telangana Environmental Status
+                    </h2>
+
+                </div>
+
+
+                <span class="district-count">
+                    33 Districts Monitored
+                </span>
+
+            </div>
+
+
+
+            <!-- STATE METRICS -->
+
+            <div class="state-metrics">
+
+
+                <div class="state-card">
+
+                    <span class="card-label">
+                        AVERAGE RISK
+                    </span>
+
+                    <strong id="averageRisk">
+                        --
+                    </strong>
+
+                    <span>
+                        /100
+                    </span>
+
+                </div>
+
+
+                <div class="state-card">
+
+                    <span class="card-label">
+                        VERY HIGH
+                    </span>
+
+                    <strong
+                        id="veryHighCount"
+                        class="danger-number">
+                        --
+                    </strong>
+
+                    <span>
+                        districts
+                    </span>
+
+                </div>
+
+
+                <div class="state-card">
+
+                    <span class="card-label">
+                        HIGH
+                    </span>
+
+                    <strong
+                        id="highCount"
+                        class="high-number">
+                        --
+                    </strong>
+
+                    <span>
+                        districts
+                    </span>
+
+                </div>
+
+
+                <div class="state-card">
+
+                    <span class="card-label">
+                        MODERATE
+                    </span>
+
+                    <strong
+                        id="moderateCount"
+                        class="moderate-number">
+                        --
+                    </strong>
+
+                    <span>
+                        districts
+                    </span>
+
+                </div>
+
+
+                <div class="state-card">
+
+                    <span class="card-label">
+                        LOW
+                    </span>
+
+                    <strong
+                        id="lowCount"
+                        class="low-number">
+                        --
+                    </strong>
+
+                    <span>
+                        districts
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 MAP + STATE SUMMARY
+            =================================================== -->
+
+            <div class="state-content">
+
+
+                <!-- MAP -->
+
+                <div class="map-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <span class="section-tag">
+                                GIS SURVEILLANCE
+                            </span>
+
+                            <h3>
+                                Telangana Risk Distribution
+                            </h3>
+
+                        </div>
+
+
+                        <a href="/hotspots">
+                            Open Full Map →
+                        </a>
+
+                    </div>
+
+
+                    <div id="telanganaMap"></div>
+
+
+                    <div class="map-legend">
+
+                        <div>
+                            <span class="legend-dot low"></span>
+                            Low
+                        </div>
+
+                        <div>
+                            <span class="legend-dot moderate"></span>
+                            Moderate
+                        </div>
+
+                        <div>
+                            <span class="legend-dot high"></span>
+                            High
+                        </div>
+
+                        <div>
+                            <span class="legend-dot very-high"></span>
+                            Very High
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STATE SUMMARY -->
+
+                <div class="state-summary">
+
+                    <span class="section-tag">
+                        STATE INTELLIGENCE
+                    </span>
+
+                    <h3>
+                        Current Situation
+                    </h3>
+
+
+                    <div class="state-risk-display">
+
+                        <strong id="stateRisk">
+                            --
+                        </strong>
+
+                        <span>
+                            /100
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="stateRiskLevel"
+                        class="risk-level">
+                        ANALYSING
+                    </div>
+
+
+                    <p id="stateMessage">
+                        Analysing environmental conditions
+                        across Telangana...
+                    </p>
+
+
+                    <div class="summary-divider"></div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Districts monitored
+                        </span>
+
+                        <strong id="summaryDistricts">
+                            33
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Average risk
+                        </span>
+
+                        <strong id="summaryAverage">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Highest-risk district
+                        </span>
+
+                        <strong id="highestDistrict">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="/hotspots"
+                        class="primary-action">
+
+                        Explore District Hotspots →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==================================================
+         LEAFLET
+    =================================================== -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+
+
+    <script>
+
+        let map;
+
+
+        /* ==================================================
+           RISK COLOUR
+        ================================================== */
+
+        function getRiskColor(score) {
+
+            if (score >= 80) {
+                return "#ef4444";
+            }
+
+            if (score >= 65) {
+                return "#f97316";
+            }
+
+            if (score >= 45) {
+                return "#eab308";
+            }
+
+            return "#22c55e";
+        }
+
+
+
+        /* ==================================================
+           RISK LEVEL
+        ================================================== */
+
+        function getRiskLevel(score) {
+
+            if (score >= 80) {
+                return "VERY HIGH";
+            }
+
+            if (score >= 65) {
+                return "HIGH";
+            }
+
+            if (score >= 45) {
+                return "MODERATE";
+            }
+
+            return "LOW";
+        }
+
+
+
+        /* ==================================================
+           INITIALISE MAP
+        ================================================== */
+
+        function initializeMap() {
+
+            map = L.map(
+                "telanganaMap"
+            ).setView(
+                [17.9, 79.2],
+                7
+            );
+
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    attribution:
+                        "&copy; OpenStreetMap contributors"
+                }
+            ).addTo(map);
+
+        }
+
+
+
+        /* ==================================================
+           LOAD TELANGANA DATA
+        ================================================== */
+
+        async function loadTelanganaData() {
+
+            try {
+
+                const response =
+                    await fetch("/api/hotspots");
+
+
+                const data =
+                    await response.json();
+
+
+                const districts =
+                    data.locations || [];
+
+
+                if (!districts.length) {
+                    return;
+                }
+
+
+                let totalRisk = 0;
+
+                let veryHigh = 0;
+
+                let high = 0;
+
+                let moderate = 0;
+
+                let low = 0;
+
+
+                let highestDistrict = null;
+
+
+
+                districts.forEach(
+                    district => {
+
+
+                        if (district.error) {
+                            return;
+                        }
+
+
+                        const score =
+                            Number(
+                                district.risk_score
+                            );
+
+
+                        totalRisk += score;
+
+
+                        if (
+                            !highestDistrict ||
+                            score >
+                            highestDistrict.risk_score
+                        ) {
+
+                            highestDistrict =
+                                district;
+
+                        }
+
+
+                        if (score >= 80) {
+
+                            veryHigh++;
+
+                        }
+
+                        else if (score >= 65) {
+
+                            high++;
+
+                        }
+
+                        else if (score >= 45) {
+
+                            moderate++;
+
+                        }
+
+                        else {
+
+                            low++;
+
+                        }
+
+
+
+                        /* ==========================
+                           MAP MARKER
+                        ========================== */
+
+                        const marker =
+                            L.circleMarker(
+                                [
+                                    district.latitude,
+                                    district.longitude
+                                ],
+                                {
+
+                                    radius: 9,
+
+                                    fillColor:
+                                        getRiskColor(
+                                            score
+                                        ),
+
+                                    color:
+                                        "#ffffff",
+
+                                    weight: 2,
+
+                                    fillOpacity:
+                                        0.85
+
+                                }
+                            );
+
+
+                        marker.bindPopup(`
+
+                            <div style="
+                                min-width:200px;
+                                font-family:Inter,sans-serif;
+                            ">
+
+                                <h3 style="
+                                    margin:0 0 10px;
+                                ">
+                                    ${district.name}
+                                </h3>
+
+                                <strong>
+                                    Risk:
+                                    ${score}/100
+                                </strong>
+
+                                <br>
+
+                                Status:
+                                ${district.risk_level}
+
+                                <hr>
+
+                                🌡️
+                                ${district.temperature}°C
+
+                                <br>
+
+                                💧
+                                ${district.humidity}%
+
+                                <br>
+
+                                🌧️
+                                ${district.seven_day_rainfall}
+                                mm
+
+                            </div>
+
+                        `);
+
+
+                        marker.addTo(map);
+
+                    }
+                );
+
+
+
+                /* ==================================================
+                   STATE CALCULATIONS
+                ================================================== */
+
+                const validDistricts =
+                    districts.filter(
+                        d => !d.error
+                    );
+
+
+                const average =
+                    validDistricts.length
+                        ? Math.round(
+                            totalRisk /
+                            validDistricts.length
+                        )
+                        : 0;
+
+
+
+                document.getElementById(
+                    "averageRisk"
+                ).textContent = average;
+
+
+                document.getElementById(
+                    "veryHighCount"
+                ).textContent = veryHigh;
+
+
+                document.getElementById(
+                    "highCount"
+                ).textContent = high;
+
+
+                document.getElementById(
+                    "moderateCount"
+                ).textContent = moderate;
+
+
+                document.getElementById(
+                    "lowCount"
+                ).textContent = low;
+
+
+                document.getElementById(
+                    "stateRisk"
+                ).textContent = average;
+
+
+                document.getElementById(
+                    "summaryAverage"
+                ).textContent =
+                    average + "/100";
+
+
+                document.getElementById(
+                    "summaryDistricts"
+                ).textContent =
+                    validDistricts.length;
+
+
+                if (highestDistrict) {
+
+                    document.getElementById(
+                        "highestDistrict"
+                    ).textContent =
+                        highestDistrict.name;
+
+
+                    document.getElementById(
+                        "stateRiskLevel"
+                    ).textContent =
+                        getRiskLevel(
+                            average
+                        );
+
+
+                    document.getElementById(
+                        "stateMessage"
+                    ).textContent =
+                        `${veryHigh + high} districts currently show high or very high environmental vector risk based on weather conditions.`;
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Telangana API error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+
+        /* ==================================================
+           CURRENT LOCATION
+        ================================================== */
+
+        function detectLocation() {
+
+            if (!navigator.geolocation) {
+
+                document.getElementById(
+                    "locationName"
+                ).textContent =
+                    "Location unavailable";
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "locationName"
+            ).textContent =
+                "Detecting your location...";
+
+
+            navigator.geolocation.getCurrentPosition(
+
+                async function(position) {
+
+                    const latitude =
+                        position.coords.latitude;
+
+                    const longitude =
+                        position.coords.longitude;
+
+
+                    await loadLocationWeather(
+                        latitude,
+                        longitude
+                    );
+
+                },
+
+                function(error) {
+
+                    console.error(
+                        "Location error:",
+                        error
+                    );
+
+
+                    document.getElementById(
+                        "locationName"
+                    ).textContent =
+                        "Location permission required";
+
+
+                    /* Fallback to Hyderabad */
+
+                    loadLocationWeather(
+                        17.3850,
+                        78.4867
+                    );
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 300000
+                }
+
+            );
+
+        }
+
+
+
+        /* ==================================================
+           CURRENT LOCATION WEATHER
+        ================================================== */
+
+        async function loadLocationWeather(
+            latitude,
+            longitude
+        ) {
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/api/location-weather?latitude=${latitude}&longitude=${longitude}`
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (data.error) {
+                    throw new Error(
+                        data.error
+                    );
+                }
+
+
+                const weather =
+                    data.weather;
+
+
+                const risk =
+                    data.risk;
+
+
+
+                /* ==================================================
+                   LOCATION NAME
+                ================================================== */
+
+                document.getElementById(
+                    "locationName"
+                ).textContent =
+                    "Your Current Location";
+
+
+
+                /* ==================================================
+                   WEATHER
+                ================================================== */
+
+                document.getElementById(
+                    "locationTemperature"
+                ).textContent =
+                    Number(
+                        weather.temperature
+                    ).toFixed(1)
+                    + "°C";
+
+
+                document.getElementById(
+                    "locationHumidity"
+                ).textContent =
+                    weather.humidity
+                    + "%";
+
+
+                document.getElementById(
+                    "locationRainfall"
+                ).textContent =
+                    weather.seven_day_rainfall
+                    + " mm";
+
+
+
+                /* ==================================================
+                   RISK
+                ================================================== */
+
+                document.getElementById(
+                    "locationRisk"
+                ).textContent =
+                    risk.score;
+
+
+                document.getElementById(
+                    "locationRiskLevel"
+                ).textContent =
+                    risk.level;
+
+
+                document.getElementById(
+                    "locationRiskBar"
+                ).style.width =
+                    risk.score + "%";
+
+
+                document.getElementById(
+                    "locationRiskBar"
+                ).style.background =
+                    getRiskColor(
+                        risk.score
+                    );
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Location weather error:",
+                    error
+                );
+
+                document.getElementById(
+                    "locationName"
+                ).textContent =
+                    "Unable to load weather";
+
+            }
+
+        }
+
+
+
+        /* ==================================================
+           START APPLICATION
+        ================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                initializeMap();
+
+                loadTelanganaData();
+
+                detectLocation();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IVDP | Hotspots</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+
+        .hotspot-page {
+            max-width: 1500px;
+            margin: auto;
+            padding: 42px 48px 70px;
+        }
+
+        .hotspot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 28px;
+        }
+
+        .hotspot-header h1 {
+            font-size: 36px;
+            letter-spacing: -1.5px;
+            margin-bottom: 8px;
+        }
+
+        .hotspot-header h1 span {
+            color: #087f8c;
+        }
+
+        .hotspot-header p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .map-card {
+            background: white;
+            border: 1px solid #e3ecef;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(20, 50, 60, 0.07);
+        }
+
+        .map-top {
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e3ecef;
+        }
+
+        .map-top h2 {
+            font-size: 18px;
+        }
+
+        .map-top p {
+            font-size: 10px;
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        .map-filter {
+            display: flex;
+            gap: 7px;
+        }
+
+        .filter-btn {
+            border: 1px solid #e3ecef;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #e8f6f6;
+            color: #087f8c;
+            border-color: #b9dfe1;
+        }
+
+        #hotspotMap {
+            height: 600px;
+        }
+
+        .hotspot-bottom {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .district-panel {
+            background: white;
+            border: 1px solid #e3ecef;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(20, 50, 60, 0.07);
+        }
+
+        .panel-title {
+            padding: 20px 22px;
+            border-bottom: 1px solid #e3ecef;
+        }
+
+        .panel-title h3 {
+            font-size: 17px;
+        }
+
+        .district-list {
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .district-row {
+            display: grid;
+            grid-template-columns: 1fr 100px 90px;
+            align-items: center;
+            padding: 14px 22px;
+            border-bottom: 1px solid #edf1f2;
+            transition: 0.2s;
+        }
+
+        .district-row:hover {
+            background: #f7fbfb;
+        }
+
+        .district-name {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .district-weather {
+            font-size: 9px;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .district-score {
+            font-size: 16px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .district-level {
+            font-size: 9px;
+            font-weight: 800;
+            text-align: right;
+        }
+
+        .very-high {
+            color: #ef4444;
+        }
+
+        .high {
+            color: #f97316;
+        }
+
+        .moderate {
+            color: #c59b00;
+        }
+
+        .low {
+            color: #22c55e;
+        }
+
+        .info-panel {
+            background: linear-gradient(
+                145deg,
+                #ffffff,
+                #f0f9f9
+            );
+
+            border: 1px solid #e3ecef;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 30px rgba(20, 50, 60, 0.07);
+        }
+
+        .selected-district {
+            margin-top: 20px;
+        }
+
+        .selected-district h2 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .selected-location {
+            color: #718096;
+            font-size: 10px;
+        }
+
+        .selected-risk {
+            margin-top: 25px;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .selected-risk strong {
+            font-size: 55px;
+            letter-spacing: -3px;
+            color: #087f8c;
+        }
+
+        .selected-risk span {
+            color: #718096;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .detail-box {
+            background: white;
+            border: 1px solid #e3ecef;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .detail-box span {
+            display: block;
+            font-size: 9px;
+            color: #718096;
+            margin-bottom: 7px;
+        }
+
+        .detail-box strong {
+            font-size: 16px;
+        }
+
+        .map-legend-hotspot {
+            display: flex;
+            gap: 20px;
+            padding: 14px 22px;
+            border-top: 1px solid #e3ecef;
+            font-size: 10px;
+            color: #718096;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-circle {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+
+        @media(max-width:900px) {
+
+            .hotspot-page {
+                padding: 28px 18px;
+            }
+
+            .hotspot-header {
+                display: block;
+            }
+
+            .map-filter {
+                margin-top: 15px;
+                overflow-x: auto;
+            }
+
+            .hotspot-bottom {
+                grid-template-columns: 1fr;
+            }
+
+            #hotspotMap {
+                height: 450px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header class="app-header">
+
+    <a href="/" class="brand">
+
+        <div class="brand-icon">
+            +
+        </div>
+
+        <div class="brand-text">
+
+            <strong>IVDP</strong>
+
+            <span>
+                Intelligent Vector-Borne Disease Platform
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <nav class="main-nav">
+
+        <a href="/">
+            Dashboard
+        </a>
+
+        <a href="/mosquito">
+            Mosquito Detection
+        </a>
+
+        <a href="/risk">
+            Risk Analysis
+        </a>
+
+        <a href="/forecast">
+            Forecast
+        </a>
+
+        <a href="/hotspots" class="active">
+            Hotspots
+        </a>
+
+        <a href="/intelligence">
+            AI Intelligence
+        </a>
+
+    </nav>
+
+
+    <div class="live-status">
+
+        <span class="live-dot"></span>
+
+        LIVE
+
+    </div>
+
+</header>
+
+
+
+<main class="hotspot-page">
+
+
+    <section class="hotspot-header">
+
+        <div>
+
+            <span class="section-tag">
+                GIS SURVEILLANCE
+            </span>
+
+            <h1>
+                Telangana
+                <span>Risk Hotspots</span>
+            </h1>
+
+            <p>
+                Environmental vector-risk distribution across all
+                Telangana districts.
+            </p>
+
+        </div>
+
+
+        <div class="data-status">
+
+            <span class="live-dot"></span>
+
+            Live environmental data
+
+        </div>
+
+    </section>
+
+
+
+    <!-- MAP -->
+
+    <section class="map-card">
+
+        <div class="map-top">
+
+            <div>
+
+                <h2>
+                    District Risk Distribution
+                </h2>
+
+                <p>
+                    Select a district to view detailed conditions.
+                </p>
+
+            </div>
+
+
+            <div class="map-filter">
+
+                <button
+                    class="filter-btn active"
+                    onclick="filterDistricts('ALL', this)">
+                    All
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterDistricts('VERY HIGH', this)">
+                    Very High
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterDistricts('HIGH', this)">
+                    High
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterDistricts('MODERATE', this)">
+                    Moderate
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterDistricts('LOW', this)">
+                    Low
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div id="hotspotMap"></div>
+
+
+        <div class="map-legend-hotspot">
+
+            <div class="legend-item">
+                <span
+                    class="legend-circle"
+                    style="background:#22c55e">
+                </span>
+                Low
+            </div>
+
+            <div class="legend-item">
+                <span
+                    class="legend-circle"
+                    style="background:#eab308">
+                </span>
+                Moderate
+            </div>
+
+            <div class="legend-item">
+                <span
+                    class="legend-circle"
+                    style="background:#f97316">
+                </span>
+                High
+            </div>
+
+            <div class="legend-item">
+                <span
+                    class="legend-circle"
+                    style="background:#ef4444">
+                </span>
+                Very High
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BOTTOM -->
+
+    <section class="hotspot-bottom">
+
+
+        <!-- DISTRICT LIST -->
+
+        <div class="district-panel">
+
+            <div class="panel-title">
+
+                <span class="section-tag">
+                    DISTRICT MONITORING
+                </span>
+
+                <h3>
+                    Telangana Districts
+                </h3>
+
+            </div>
+
+
+            <div
+                id="districtList"
+                class="district-list">
+
+                Loading district data...
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SELECTED DISTRICT -->
+
+        <div class="info-panel">
+
+            <span class="section-tag">
+                DISTRICT INTELLIGENCE
+            </span>
+
+            <div class="selected-district">
+
+                <h2 id="selectedName">
+                    Select a district
+                </h2>
+
+                <span
+                    id="selectedLocation"
+                    class="selected-location">
+                    Click a map marker to view details.
+                </span>
+
+
+                <div class="selected-risk">
+
+                    <strong id="selectedScore">
+                        --
+                    </strong>
+
+                    <span>
+                        /100
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="selectedLevel"
+                    class="risk-level">
+                    --
+                </div>
+
+
+                <div class="detail-grid">
+
+                    <div class="detail-box">
+
+                        <span>
+                            TEMPERATURE
+                        </span>
+
+                        <strong id="selectedTemp">
+                            --°C
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-box">
+
+                        <span>
+                            HUMIDITY
+                        </span>
+
+                        <strong id="selectedHumidity">
+                            --%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-box">
+
+                        <span>
+                            7-DAY RAINFALL
+                        </span>
+
+                        <strong id="selectedRain">
+                            -- mm
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-box">
+
+                        <span>
+                            RISK STATUS
+                        </span>
+
+                        <strong id="selectedStatus">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+<script>
+
+let map;
+
+let allDistricts = [];
+
+let markers = [];
+
+
+
+/* ==========================================
+   MAP
+========================================== */
+
+function initializeMap() {
+
+    map = L.map("hotspotMap")
+        .setView(
+            [17.9, 79.2],
+            7
+        );
+
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution:
+                "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+}
+
+
+
+/* ==========================================
+   RISK COLOR
+========================================== */
+
+function riskColor(score) {
+
+    if (score >= 80)
+        return "#ef4444";
+
+    if (score >= 65)
+        return "#f97316";
+
+    if (score >= 45)
+        return "#eab308";
+
+    return "#22c55e";
+
+}
+
+
+
+/* ==========================================
+   LOAD DATA
+========================================== */
+
+async function loadDistricts() {
+
+    try {
+
+        const response =
+            await fetch("/api/hotspots");
+
+
+        const data =
+            await response.json();
+
+
+        allDistricts =
+            data.locations || [];
+
+
+        renderDistricts(
+            allDistricts
+        );
+
+
+        drawMarkers(
+            allDistricts
+        );
+
+
+        if (allDistricts.length) {
+
+            selectDistrict(
+                allDistricts[0]
+            );
+
+        }
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        document.getElementById(
+            "districtList"
+        ).textContent =
+            "Unable to load district data.";
+
+    }
+
+}
+
+
+
+/* ==========================================
+   DRAW MARKERS
+========================================== */
+
+function drawMarkers(
+    districts
+) {
+
+    markers.forEach(
+        marker =>
+            map.removeLayer(marker)
+    );
+
+
+    markers = [];
+
+
+    districts.forEach(
+        district => {
+
+            if (district.error)
+                return;
+
+
+            const score =
+                Number(
+                    district.risk_score
+                );
+
+
+            const marker =
+                L.circleMarker(
+                    [
+                        district.latitude,
+                        district.longitude
+                    ],
+                    {
+
+                        radius: 11,
+
+                        fillColor:
+                            riskColor(
+                                score
+                            ),
+
+                        color:
+                            "#ffffff",
+
+                        weight: 2,
+
+                        fillOpacity: .9
+
+                    }
+                );
+
+
+            marker.bindTooltip(
+                `${district.name}: ${score}/100`,
+                {
+                    direction: "top"
+                }
+            );
+
+
+            marker.on(
+                "click",
+                function() {
+
+                    selectDistrict(
+                        district
+                    );
+
+                }
+            );
+
+
+            marker.addTo(map);
+
+
+            markers.push(marker);
+
+        }
+    );
+
+}
+
+
+
+/* ==========================================
+   DISTRICT LIST
+========================================== */
+
+function renderDistricts(
+    districts
+) {
+
+    const list =
+        document.getElementById(
+            "districtList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    districts.forEach(
+        district => {
+
+            if (district.error)
+                return;
+
+
+            const score =
+                Number(
+                    district.risk_score
+                );
+
+
+            let levelClass =
+                "low";
+
+
+            if (score >= 80)
+                levelClass = "very-high";
+
+            else if (score >= 65)
+                levelClass = "high";
+
+            else if (score >= 45)
+                levelClass = "moderate";
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "district-row";
+
+
+            row.innerHTML = `
+
+                <div>
+
+                    <div class="district-name">
+                        ${district.name}
+                    </div>
+
+                    <div class="district-weather">
+                        🌡 ${district.temperature}°C
+                        &nbsp;&nbsp;
+                        💧 ${district.humidity}%
+                    </div>
+
+                </div>
+
+                <div
+                    class="district-score ${levelClass}">
+                    ${score}
+                </div>
+
+                <div
+                    class="district-level ${levelClass}">
+                    ${district.risk_level}
+                </div>
+
+            `;
+
+
+            row.onclick =
+                function() {
+
+                    selectDistrict(
+                        district
+                    );
+
+                    map.setView(
+                        [
+                            district.latitude,
+                            district.longitude
+                        ],
+                        9
+                    );
+
+                };
+
+
+            list.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+
+/* ==========================================
+   SELECT DISTRICT
+========================================== */
+
+function selectDistrict(
+    district
+) {
+
+    document.getElementById(
+        "selectedName"
+    ).textContent =
+        district.name;
+
+
+    document.getElementById(
+        "selectedLocation"
+    ).textContent =
+        `${district.latitude.toFixed(4)}, ${district.longitude.toFixed(4)}`;
+
+
+    document.getElementById(
+        "selectedScore"
+    ).textContent =
+        district.risk_score;
+
+
+    document.getElementById(
+        "selectedLevel"
+    ).textContent =
+        district.risk_level;
+
+
+    document.getElementById(
+        "selectedTemp"
+    ).textContent =
+        `${district.temperature}°C`;
+
+
+    document.getElementById(
+        "selectedHumidity"
+    ).textContent =
+        `${district.humidity}%`;
+
+
+    document.getElementById(
+        "selectedRain"
+    ).textContent =
+        `${district.seven_day_rainfall} mm`;
+
+
+    document.getElementById(
+        "selectedStatus"
+    ).textContent =
+        district.risk_level;
+
+}
+
+
+
+/* ==========================================
+   FILTER
+========================================== */
+
+function filterDistricts(
+    filter,
+    button
+) {
+
+    document
+        .querySelectorAll(
+            ".filter-btn"
+        )
+        .forEach(
+            btn =>
+                btn.classList.remove(
+                    "active"
+                )
+        );
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    if (filter === "ALL") {
+
+        renderDistricts(
+            allDistricts
+        );
+
+        drawMarkers(
+            allDistricts
+        );
+
+        return;
+
+    }
+
+
+    const filtered =
+        allDistricts.filter(
+            district =>
+                district.risk_level === filter
+        );
+
+
+    renderDistricts(
+        filtered
+    );
+
+
+    drawMarkers(
+        filtered
+    );
+
+}
+
+
+
+/* ==========================================
+   START
+========================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        initializeMap();
+
+        loadDistricts();
+
+    }
+);
+
+</script>
+
+
+</body>
+</html>
